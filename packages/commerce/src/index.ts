@@ -5,4 +5,4 @@ export { storeConfig, type StoreConfig } from "./store-config";
 export type { Availability, Money, Result, CommerceError } from "./types";
 export { getAvailability } from "./availability";
 export type { Family, Subfamily, StockByLocation, ProductSummary, Product } from "./catalog";
-export type { CartLine, DeliveryMethod, DeliveryOption } from "./cart";
+export type { Cart, CartLine, DeliveryMethod, DeliveryOption } from "./cart";

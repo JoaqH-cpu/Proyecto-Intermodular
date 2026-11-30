@@ -39,3 +39,23 @@ export interface DeliveryOption {
    */
   available: boolean;
 }
+
+/**
+ * Carrito del cliente. Lo devuelven getCart() (o null si aún no hay carrito)
+ * y las operaciones de escritura del carrito dentro de Result<Cart>.
+ * No lleva id: vive en una cookie que gestiona el adaptador (docs/06-contrato.md).
+ * Carrito vacío: null o lines = []; la pantalla trata los dos casos igual.
+ */
+export interface Cart {
+  readonly lines: readonly CartLine[];
+  /** Total de unidades (no de líneas), para el contador de la cabecera. */
+  itemCount: number;
+  /** Entrega elegida. Siempre hay una: la recogida va por defecto. */
+  delivery: DeliveryOption;
+  /** true si alguna línea es de solo recogida: la pantalla avisa y el envío no está disponible. */
+  hasPickupOnlyItems: boolean;
+  /** Suma de los subtotales de las líneas, con IVA. */
+  subtotal: Money;
+  /** subtotal + precio de la entrega, con IVA. Es lo que se cobra. */
+  total: Money;
+}

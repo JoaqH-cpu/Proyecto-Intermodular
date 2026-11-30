@@ -6,7 +6,7 @@ export interface StoreConfig {
   legalName: string;
   locality: string;
   currency: "EUR";
-  /** Por debajo de esta cantidad, la disponibilidad se muestra como "pocas unidades". */
+  /** Con esta cantidad o menos en la tienda (y más de 0), la disponibilidad es "low_stock" ("Quedan N"). */
   lowStockThreshold: number;
 }
 

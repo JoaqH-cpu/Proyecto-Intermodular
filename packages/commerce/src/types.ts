@@ -1,54 +1,43 @@
 /**
- * Importe con IVA incluido, en centimos
- * Ejemplo: 12,50€ -> { amount: 1250 , currencyCode: "EUR" }
+ * Importe con IVA incluido, en céntimos.
+ * Ejemplo: 12,50 € -> { amount: 1250, currencyCode: "EUR" }
  *
- * Guardamos en centimos por exactitud a la hora de tratar decimales.
- * Objeto -> Cantidad & tipoMoneda = EUR.
+ * Guardamos céntimos (números enteros) para evitar errores de redondeo con decimales.
  */
-
-
 export interface Money {
   amount: number;
   currencyCode: "EUR";
 }
 
 /**
- * Por qué puede fallar una operacion de escritura
- * El texto que ve el usuario  lo pone cada pantalla segun el código
+ * Por qué puede fallar una operación de escritura.
+ * El texto que ve el usuario lo pone cada pantalla según el código.
  */
-
-export type CommerceError=
-  | "invalid_input" //Valor no valido, cantidad negativa, titulo vacio...etc
-  | "not_found" //No encontrado (producto, linea o pedido no existente)
-  | "out_of_stock" //Fuera de stock, sin unidades
-  | "shipping_not_allowed" //envio no disponible, solo recogida
-  | "empty_cart" //Carrito vacio, ningun producto seleccionado
-  | "payment_failed" //Pago rechazado
-  | "invalid_credentials" //email o contraseñas incorrectos
-  | "unauthorized" //sin sesion o caducada
-  | "invalid_transition";
-
-
-
-
+export type CommerceError =
+  | "invalid_input" // Valor no válido: cantidad negativa, título vacío...
+  | "not_found" // No existe (producto, línea o pedido)
+  | "out_of_stock" // No quedan unidades suficientes
+  | "shipping_not_allowed" // Envío no disponible: hay productos de solo recogida
+  | "empty_cart" // Carrito vacío
+  | "payment_failed" // Pago rechazado
+  | "invalid_credentials" // Email o contraseña incorrectos
+  | "unauthorized" // Sin sesión o sesión caducada
+  | "invalid_transition"; // Cambio de estado del pedido no permitido (p. ej. de Nuevo a Entregado)
 
 /**
- * Resultado de una operacion de escritura.
- * Comprueba 'ok' antes de usar 'data': TypeScript no te deja hacerlo al revés
+ * Resultado de una operación de escritura.
+ * Comprueba `ok` antes de usar `data`: TypeScript no te deja hacerlo al revés.
  */
-
 export type Result<T> =
-  | { ok: true; data: T}
+  | { ok: true; data: T }
   | { ok: false; error: CommerceError };
 
-
-  /**
-   * Este tipo se encarga de la disponibilidad de un producto, segun stock.
-   * Reglas escritas en  /docs/06-contrato.md (disponibilidad)
-   */
-
+/**
+ * Disponibilidad de un producto según su stock.
+ * Reglas en docs/06-contrato.md (Disponibilidad). Se calcula con getAvailability().
+ */
 export type Availability =
-  | "available_today" //mas del umbral en tienda: "Para recoger hoy"
-  | "low_stock" //Stock bajo: "Quedan N para recoger"
-  | "available_soon" //Disponible pronto: 0 en tienda, almacen > 0
-  | "sold_out"; //Sin stock: 0 en tienda y 0 almacen
+  | "available_today" // Más del umbral en tienda: "Para recoger hoy"
+  | "low_stock" // Entre 1 y el umbral en tienda: "Quedan N, para recoger hoy"
+  | "available_soon" // 0 en tienda y almacén > 0: "Disponible en 24-48 h"
+  | "sold_out"; // 0 en tienda y 0 en almacén: "Agotado"

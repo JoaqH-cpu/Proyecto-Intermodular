@@ -17,3 +17,25 @@ export interface CartLine {
   /** unitPrice × quantity, calculado por el adaptador: la pantalla no hace cuentas. */
   subtotal: Money;
 }
+
+/** Forma de entrega. El texto y el icono los pone cada pantalla según el método. */
+export type DeliveryMethod =
+  | "pickup" // Recogida en la tienda: gratis y opción por defecto
+  | "shipping"; // Envío a domicilio con tarifa fija
+
+/**
+ * Opción de entrega. Las da listDeliveryOptions() y se elige con setDeliveryOption(id).
+ * El adaptador deja elegida la recogida al crear el carrito.
+ */
+export interface DeliveryOption {
+  /** Identificador opaco que se pasa a setDeliveryOption(id). */
+  id: string;
+  method: DeliveryMethod;
+  /** Con IVA. 0 en la recogida. */
+  price: Money;
+  /**
+   * false en el envío si el carrito tiene productos de solo recogida.
+   * La opción se devuelve igualmente para que la pantalla la muestre desactivada y explique por qué.
+   */
+  available: boolean;
+}

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 
 export default function Sidebar() {
@@ -18,9 +19,15 @@ export default function Sidebar() {
   return (
     <aside className="sidebar">
 
-      <div className="sidebar-brand">
-        Clava<span>Palos</span>
-      </div>
+      <Link href="/" className="sidebar-brand">
+        <Image
+          src="/brand/clavapalos-logo-oscuro.svg"
+          alt="ClavaPalos - Inicio"
+          width={220}
+          height={65}
+          priority
+        />
+      </Link>
 
       <nav aria-label="Navegación principal">
 

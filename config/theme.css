@@ -1,11 +1,12 @@
 /*
- * Tokens de diseño PROVISIONALES. Los sustituye Rafa en D1 al elegir la dirección visual.
- * Regla: colores, tipografías y espacios solo desde aquí (docs/02-guia-diseno.md).
- */
-/*
- * ClavaPalos - Design Tokens
- * D1: Industrial modern - Visual proposal A
- * ESSSSSSSSSSSSSS PROOOOVISIONAL
+ * ClavaPalos - Tokens de diseño
+ * D1: Identidad visual industrial moderna.
+ *
+ * Colores, tipografías, tamaños y espacios
+ * compartidos entre la tienda y el panel.
+ *
+ * Identidad visual aprobada por el equipo.
+ * Fecha: 30/11/2026.
  */
 
 :root {
@@ -43,9 +44,12 @@
   --color-info: #1e40af;
   --color-info-bg: #dbeafe;
 
-  /* BORDERS AND FOCUS */
+  /* BORDES Y ENFOQUE */
   --color-border: #d1d5db;
+  --color-border-interactive: #737373;
+
   --color-focus: #1f4fa8;
+  --color-focus-inverse: #fb923c;
 
   /* TYPOGRAPHY */
   --font-body: system-ui, -apple-system,

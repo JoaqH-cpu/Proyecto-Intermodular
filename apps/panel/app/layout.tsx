@@ -9,6 +9,9 @@ export const metadata: Metadata = {
   title: `Panel · ${storeConfig.name}`,
   description: `Panel de gestión de ${storeConfig.legalName}`,
   robots: { index: false, follow: false },
+  icons: {
+  icon: "/brand/clavapalos-isotipo.svg",
+},
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

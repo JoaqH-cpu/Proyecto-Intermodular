@@ -27,3 +27,9 @@ test-results/
 Thumbs.db
 *.log
 .idea/
+
+# Memoria del proyecto (se trabaja fuera de git y se entrega en PDF por Classroom)
+*.docx
+
+# Notas personales para la defensa (no se comparten)
+PREGUNTAS_DEFENSA.md

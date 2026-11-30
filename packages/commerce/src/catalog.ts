@@ -56,3 +56,16 @@ export interface ProductSummary {
   /** Calculada por el adaptador con getAvailability(): la pantalla solo la pinta. */
   availability: Availability;
 }
+
+/**
+ * Ficha completa de un producto. La devuelve getProduct(handle).
+ * Es un ProductSummary con los datos que solo hacen falta en la ficha.
+ */
+export interface Product extends ProductSummary {
+  /** Una o dos frases útiles para el cliente. */
+  description: string;
+  /** URLs de todas las fotos; la primera es la principal. Lista vacía si no tiene. */
+  readonly images: readonly string[];
+  /** Pesados o voluminosos (sacos, escaleras grandes): no admiten envío a domicilio. */
+  pickupOnly: boolean;
+}

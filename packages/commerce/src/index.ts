@@ -4,3 +4,4 @@ export { getDataSource, type DataSource } from "./data-source";
 export { storeConfig, type StoreConfig } from "./store-config";
 export type { Availability, Money, Result, CommerceError } from "./types";
 export { getAvailability } from "./availability";
+export type { Family, Subfamily } from "./catalog";

@@ -1,3 +1,5 @@
+import type { Availability, Money } from "./types";
+
 /**
  * Subfamilia de productos (segundo nivel del catálogo).
  * Ejemplo: "Taladros" dentro de "Herramienta eléctrica".
@@ -26,4 +28,31 @@ export interface Family {
   productCount: number;
   /** Solo hay dos niveles: una subfamilia no tiene subfamilias. */
   readonly subfamilies: readonly Subfamily[];
+}
+
+/** Unidades de un producto en cada ubicación. Enteros, nunca negativos. */
+export interface StockByLocation {
+  /** En la tienda de Puerto de Mazarrón: se puede recoger hoy. */
+  store: number;
+  /** En el almacén: llega a la tienda en 24-48 h. */
+  warehouse: number;
+}
+
+/**
+ * Producto tal como aparece en un listado (familia, búsqueda, destacados).
+ * La ficha completa es Product.
+ */
+export interface ProductSummary {
+  id: string;
+  /** Nombre preparado para la URL de la ficha. Ejemplo: "taladro-percutor-750-w". */
+  handle: string;
+  /** Nombre genérico. Ejemplo: "Taladro percutor 750 W". */
+  title: string;
+  /** PVP con IVA incluido. */
+  price: Money;
+  /** URL de la foto principal, o null si no tiene (la pantalla pone una imagen por defecto). */
+  thumbnail: string | null;
+  stock: StockByLocation;
+  /** Calculada por el adaptador con getAvailability(): la pantalla solo la pinta. */
+  availability: Availability;
 }

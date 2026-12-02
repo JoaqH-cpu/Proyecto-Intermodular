@@ -10,3 +10,4 @@ Formato: fecha · tema · qué falta · quién decide. Al decidirse, pasa a `dec
 - 2026-11-19 · Datos legales · Titular ficticio para aviso legal y privacidad (razón social, NIF de ejemplo, domicilio) · Elliot
 - 2026-11-22 · Node 24 · Entorno comprobado por Rafa con Node 24. Pendiente de confirmar en los equipos de Joaq y Elliot · Joaq + Elliot
 - 2026-11-30 · Tarifa de envío · Importe fijo del envío a domicilio (CLAUDE.md dice que va en `config/store.json`, pero el campo aún no existe). Hace falta antes de T2 (mock) y T3 (setup) · Equipo
+- 2026-12-02 · Datos del checkout · `03-flujos.md` solo dice "Datos". Propuesta en `packages/commerce/src/checkout.ts`: nombre, email y teléfono siempre; dirección, código postal, localidad y provincia solo con envío. Se aprueba o se cambia en la revisión del PR de T1 · Equipo

@@ -7,3 +7,4 @@ export { getAvailability } from "./availability";
 export type { Family, Subfamily, StockByLocation, ProductSummary, Product } from "./catalog";
 export type { Cart, CartLine, DeliveryMethod, DeliveryOption } from "./cart";
 export type { OrderStatus } from "./order";
+export { getNextStatus, canTransition } from "./order";

@@ -15,3 +15,4 @@ Formato: fecha · decisión · quién. Lo que se decide en `pendientes.md` pasa 
 - 2026-11-30 · Identidad visual: propuesta industrial moderna, con gris carbón y naranja como colores principales. Paleta y logotipos aprobados por el equipo · Equipo
 - 2026-11-30 · Recursos de marca: logotipo para fondos claros, variante para fondos oscuros e isotipo en formato SVG · Rafa
 - 2026-11-30 · Diseño compartido mediante tokens CSS, tipografía system-ui, contraste AA como objetivo, foco visible y áreas táctiles de 48 px · Rafa
+- 2026-12-02 · Tests unitarios con Vitest 5.1.2 (y Vite 8.3.8, que Vitest necesita), solo en `packages/commerce` por ahora. Se ejecutan con `pnpm test`. Fuente: https://vitest.dev/guide/ · Joaq

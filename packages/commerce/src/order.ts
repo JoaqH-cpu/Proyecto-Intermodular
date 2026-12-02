@@ -1,4 +1,6 @@
 import type { DeliveryMethod } from "./cart";
+import type { Product, StockByLocation } from "./catalog";
+import type { Money } from "./types";
 
 /**
  * Estado de un pedido. El texto que ve el dueño lo pone el panel según el estado.
@@ -40,4 +42,30 @@ export function getNextStatus(status: OrderStatus, method: DeliveryMethod): Orde
  */
 export function canTransition(from: OrderStatus, to: OrderStatus, method: DeliveryMethod): boolean {
   return getNextStatus(from, method) === to;
+}
+
+/**
+ * Una línea de un pedido ya pagado: qué se compró, cuántas unidades y a qué precio.
+ * Es una foto del momento de la compra: no cambia aunque luego cambie el producto.
+ */
+export interface OrderLine {
+  /** Identificador de la línea dentro del pedido. */
+  id: string;
+  /** Lo necesario para pintar la línea y enlazar a la ficha. */
+  product: Pick<Product, "id" | "handle" | "title" | "thumbnail">;
+  /** Unidades compradas. Entero mayor que 0. */
+  quantity: number;
+  /** Precio por unidad que pagó el cliente, con IVA. */
+  unitPrice: Money;
+  /** unitPrice × quantity, calculado por el adaptador. */
+  subtotal: Money;
+}
+
+/**
+ * Línea de pedido tal como la ve el dueño en el panel:
+ * la misma línea más el stock actual, para saber de dónde sacar cada producto.
+ */
+export interface PanelOrderLine extends OrderLine {
+  /** Unidades que hay ahora en la tienda y en el almacén. */
+  stock: StockByLocation;
 }

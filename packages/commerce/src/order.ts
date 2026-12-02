@@ -1,4 +1,5 @@
-import type { DeliveryMethod } from "./cart";
+import type { DeliveryMethod, DeliveryOption } from "./cart";
+import type { CustomerDetails, ShippingAddress } from "./checkout";
 import type { Product, StockByLocation } from "./catalog";
 import type { Money } from "./types";
 
@@ -68,4 +69,38 @@ export interface OrderLine {
 export interface PanelOrderLine extends OrderLine {
   /** Unidades que hay ahora en la tienda y en el almacén. */
   stock: StockByLocation;
+}
+
+/**
+ * Pedido tal como lo ve el cliente. Lo devuelven confirmPayment() (dentro de Result)
+ * y getOrder(id) de la tienda, para la pantalla de confirmación.
+ */
+export interface Order {
+  /** Identificador opaco, para getOrder(id) y updateOrderStatus(id, ...). */
+  id: string;
+  /** Número de pedido que ve el cliente y que dice en el mostrador. Ejemplo: 1024. */
+  number: number;
+  /** Fecha y hora de la compra, en ISO 8601. */
+  createdAt: string;
+  status: OrderStatus;
+  readonly lines: readonly OrderLine[];
+  /** Forma de entrega elegida y lo que costó. */
+  delivery: Pick<DeliveryOption, "method" | "price">;
+  customer: CustomerDetails;
+  /** Dirección de envío, o null si es recogida en tienda. */
+  shippingAddress: ShippingAddress | null;
+  /** Número de seguimiento del envío. null hasta que el pedido pasa a "shipped", y siempre null en la recogida. */
+  trackingNumber: string | null;
+  /** Suma de las líneas, con IVA. */
+  subtotal: Money;
+  /** subtotal + precio de la entrega, con IVA. Lo que se cobró. */
+  total: Money;
+}
+
+/**
+ * Pedido tal como lo ve el dueño en el panel: el mismo pedido, pero cada línea
+ * lleva el stock actual. Lo devuelven listOrders(), getOrder(id) y updateOrderStatus() del panel.
+ */
+export interface PanelOrder extends Order {
+  readonly lines: readonly PanelOrderLine[];
 }

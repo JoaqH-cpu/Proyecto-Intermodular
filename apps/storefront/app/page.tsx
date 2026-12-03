@@ -59,7 +59,7 @@ async function Catalog({ searchParams }: { searchParams: Promise<Search> }) {
       <form className="filters" action="/">{query && <input type="hidden" name="q" value={query} />}{family && <input type="hidden" name="familia" value={family} />}<label className="check"><input type="checkbox" name="hoy" value="1" defaultChecked={onlyToday} /> Solo para recoger hoy</label><label>Ordenar <select name="orden" defaultValue={order}><option value="">Nombre</option><option value="precio-asc">Precio: menor a mayor</option><option value="precio-desc">Precio: mayor a menor</option></select></label><button type="submit">Aplicar</button></form>
       {filtered.length ? <div className="product-grid">{filtered.map((item) => <ProductCard key={item.id} product={item} />)}</div> : <p>No hemos encontrado productos. Prueba otra búsqueda o quita los filtros.</p>}</section>
       </>}
-    </main><footer><div className="wrap"><strong>{storeConfig.name}</strong><p>{storeConfig.locality}</p><p>Recogida en tienda · Información y horarios pendientes de confirmar.</p></div></footer>
+    </main>
   </>;
 }
 

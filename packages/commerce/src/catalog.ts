@@ -69,3 +69,33 @@ export interface Product extends ProductSummary {
   /** Pesados o voluminosos (sacos, escaleras grandes): no admiten envío a domicilio. */
   pickupOnly: boolean;
 }
+
+/**
+ * Orden de un listado de productos.
+ * PROPUESTA para revisar en el PR (docs/pendientes.md): el contrato dice "orden",
+ * pero no qué opciones.
+ */
+export type ProductSort =
+  | "title" // Por nombre, de la A a la Z
+  | "price_asc" // Más baratos primero
+  | "price_desc"; // Más caros primero
+
+/**
+ * Filtros de listProducts(query) en la tienda. Todo es opcional:
+ * una consulta vacía ({}) devuelve la primera página de todo el catálogo.
+ * Se puede combinar todo: "taladros que se pueden recoger hoy, del más barato al más caro".
+ */
+export interface ListProductsQuery {
+  /** Handle de la familia. Ejemplo: "herramienta-electrica". */
+  family?: string;
+  /** Handle de la subfamilia. Ejemplo: "taladros". */
+  subfamily?: string;
+  /** Texto que escribe el cliente en el buscador. */
+  search?: string;
+  /** true: solo productos con stock en la tienda ("Para recoger hoy" o "Quedan N"). */
+  availableToday?: boolean;
+  /** Sin orden: el que decida el adaptador. */
+  sort?: ProductSort;
+  /** Página que se pide, empezando en 1. Sin página: la 1. */
+  page?: number;
+}

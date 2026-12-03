@@ -41,3 +41,19 @@ export type Availability =
   | "low_stock" // Entre 1 y el umbral en tienda: "Quedan N, para recoger hoy"
   | "available_soon" // 0 en tienda y almacén > 0: "Disponible en 24-48 h"
   | "sold_out"; // 0 en tienda y 0 en almacén: "Agotado"
+
+/**
+ * Una página de resultados de un listado (productos, pedidos...).
+ * Con total y pageSize la pantalla calcula cuántas páginas hay:
+ * Math.ceil(total / pageSize).
+ */
+export interface Page<T> {
+  /** Los resultados de esta página. Lista vacía si no hay ninguno. */
+  readonly items: readonly T[];
+  /** Resultados que cumplen los filtros, sumando todas las páginas. */
+  total: number;
+  /** Página actual. Empieza en 1, como en la URL (?pagina=2). */
+  page: number;
+  /** Resultados por página. Lo decide el adaptador, no la pantalla. */
+  pageSize: number;
+}

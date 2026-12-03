@@ -2,9 +2,17 @@
 // Los tipos e interfaces del contrato (T1) se añaden en este paquete.
 export { getDataSource, type DataSource } from "./data-source";
 export { storeConfig, type StoreConfig } from "./store-config";
-export type { Availability, Money, Result, CommerceError } from "./types";
+export type { Availability, Money, Result, CommerceError, Page } from "./types";
 export { getAvailability } from "./availability";
-export type { Family, Subfamily, StockByLocation, ProductSummary, Product } from "./catalog";
+export type {
+  Family,
+  Subfamily,
+  StockByLocation,
+  ProductSummary,
+  Product,
+  ProductSort,
+  ListProductsQuery,
+} from "./catalog";
 export type { Cart, CartLine, DeliveryMethod, DeliveryOption } from "./cart";
 export type { CustomerDetails, ShippingAddress } from "./checkout";
 export type { OrderStatus, OrderLine, PanelOrderLine, Order, PanelOrder } from "./order";

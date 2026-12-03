@@ -101,6 +101,30 @@ export interface Order {
  * Pedido tal como lo ve el dueño en el panel: el mismo pedido, pero cada línea
  * lleva el stock actual. Lo devuelven listOrders(), getOrder(id) y updateOrderStatus() del panel.
  */
+/**
+ * Filtros de listOrders(query) en el panel ("Pedidos": pestañas por estado, periodo y buscador).
+ * Todo es opcional: {} devuelve la primera página de todos los pedidos.
+ * Siempre van del más reciente al más antiguo: lo nuevo es lo que hay que atender.
+ */
+export interface ListOrdersQuery {
+  /** La pestaña elegida. Sin estado: todos. */
+  status?: OrderStatus;
+  /**
+   * Inicio del periodo, incluido, como fecha sin hora: "2026-12-03".
+   * Es el formato que da <input type="date">, así que la pantalla no lo convierte.
+   */
+  from?: string;
+  /** Fin del periodo, incluido el día entero. Mismo formato que from. */
+  to?: string;
+  /**
+   * Texto del buscador. PROPUESTA (docs/pendientes.md): busca en el número de pedido
+   * y en el nombre y el email del cliente.
+   */
+  search?: string;
+  /** Página que se pide, empezando en 1. Sin página: la 1. */
+  page?: number;
+}
+
 export interface PanelOrder extends Order {
   readonly lines: readonly PanelOrderLine[];
 }

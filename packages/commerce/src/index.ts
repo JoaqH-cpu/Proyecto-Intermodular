@@ -12,10 +12,18 @@ export type {
   Product,
   ProductSort,
   ListProductsQuery,
+  PanelListProductsQuery,
 } from "./catalog";
 export type { Cart, CartLine, DeliveryMethod, DeliveryOption } from "./cart";
 export type { CustomerDetails, ShippingAddress } from "./checkout";
-export type { OrderStatus, OrderLine, PanelOrderLine, Order, PanelOrder } from "./order";
+export type {
+  OrderStatus,
+  OrderLine,
+  PanelOrderLine,
+  Order,
+  PanelOrder,
+  ListOrdersQuery,
+} from "./order";
 export { getNextStatus, canTransition } from "./order";
 
 // Catálogo provisional de T5 (Elliot). Su tipo se exporta como DemoProduct para no

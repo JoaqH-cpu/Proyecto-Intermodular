@@ -99,3 +99,17 @@ export interface ListProductsQuery {
   /** Página que se pide, empezando en 1. Sin página: la 1. */
   page?: number;
 }
+
+/**
+ * Filtros de listProducts(query) en el panel ("Productos": buscar, cambiar precio y stock).
+ * Menos filtros que en la tienda: el dueño busca un producto concreto para cambiarlo.
+ * Sí incluye los productos desactivados, que la tienda nunca ve.
+ */
+export interface PanelListProductsQuery {
+  /** Nombre del producto o parte de él. */
+  search?: string;
+  /** Handle de la familia. */
+  family?: string;
+  /** Página que se pide, empezando en 1. Sin página: la 1. */
+  page?: number;
+}

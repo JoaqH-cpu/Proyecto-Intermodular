@@ -1,0 +1,5 @@
+import Link from "next/link";
+
+export default function Page() {
+  return <main className="wrap info-page"><Link className="info-breadcrumb" href="/">← Volver a la tienda</Link><div className="info-hero"><p className="info-eyebrow">ClavaPalos · Puerto de Mazarrón</p><h1>Recoge en tienda</h1><p>Una forma cómoda de preparar tu visita.</p></div><div className="info-grid"><article className="info-card"><h2>Cómo funciona</h2><ul><li>Añade los productos que necesitas a tu cesta.</li><li>Selecciona recogida en tienda en el proceso de compra.</li><li>Consulta el horario y la ubicación de la tienda.</li></ul></article><article className="info-card"><h2>Información de recogida</h2><p>La recogida figura como gratuita. Algunos productos se ofrecen únicamente con esta modalidad.</p><p>En esta versión la compra es una simulación: no se reserva mercancía ni se envía un pedido real.</p><Link href="/horario">Consultar horario →</Link></article></div><p className="info-note">Proyecto académico: datos de tienda ficticios y compra simulada.</p></main>;
+}

@@ -15,7 +15,7 @@ export type {
   PanelListProductsQuery,
 } from "./catalog";
 export type { Cart, CartLine, DeliveryMethod, DeliveryOption } from "./cart";
-export type { CustomerDetails, ShippingAddress } from "./checkout";
+export type { CustomerDetails, ShippingAddress, CheckoutDetails, PaymentSession } from "./checkout";
 export type {
   OrderStatus,
   OrderLine,

@@ -9,3 +9,7 @@ export type { Cart, CartLine, DeliveryMethod, DeliveryOption } from "./cart";
 export type { CustomerDetails, ShippingAddress } from "./checkout";
 export type { OrderStatus, OrderLine, PanelOrderLine, Order, PanelOrder } from "./order";
 export { getNextStatus, canTransition } from "./order";
+
+// Catálogo provisional de T5 (Elliot). Su tipo se exporta como DemoProduct para no
+// chocar con el Product del contrato. Desaparece cuando la tienda use el adaptador mock (T2).
+export { getDemoCatalog, type Product as DemoProduct } from "./demo-catalog";

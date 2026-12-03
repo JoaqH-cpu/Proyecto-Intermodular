@@ -17,6 +17,10 @@
     "db:up": "docker compose up -d",
     "db:down": "docker compose down",
     "db:migrate": "pnpm --filter @clavapalos/backend medusa db:migrate",
-    "user:create": "pnpm --filter @clavapalos/backend medusa user"
+    "user:create": "pnpm --filter @clavapalos/backend medusa user",
+    "test:e2e:prototipo": "node --test tests/e2e-prototipo.test.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
   }
 }

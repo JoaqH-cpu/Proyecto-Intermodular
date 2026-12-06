@@ -1,0 +1,5 @@
+import Link from "next/link";
+
+export default function Page() {
+  return <main className="wrap info-page"><Link className="info-breadcrumb" href="/">← Volver a la tienda</Link><div className="info-hero"><p className="info-eyebrow">ClavaPalos · Puerto de Mazarrón</p><h1>Aviso legal</h1><p>Información sobre la titularidad y el uso de este sitio.</p></div><div className="info-grid"><article className="info-card"><h2>Datos del titular</h2><p><strong>Ferretería ClavaPalos S.L.</strong><br />NIF: B00000000<br />Calle del Martillo, 12<br />30860 Puerto de Mazarrón, Murcia</p><p>Datos ficticios de un proyecto académico; el NIF indicado no debe usarse para operaciones reales.</p></article><article className="info-card"><h2>Uso del sitio</h2><p>Este sitio presenta un prototipo de tienda. Sus contenidos, precios y existencias son simulados. Las condiciones definitivas y los datos de contacto deberán revisarse antes de su publicación comercial.</p></article></div><p className="info-note">Proyecto académico: datos de tienda ficticios y compra simulada.</p></main>;
+}

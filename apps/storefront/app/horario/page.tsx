@@ -1,0 +1,5 @@
+import Link from "next/link";
+
+export default function Page() {
+  return <main className="wrap info-page"><Link className="info-breadcrumb" href="/">← Volver a la tienda</Link><div className="info-hero"><p className="info-eyebrow">ClavaPalos · Puerto de Mazarrón</p><h1>Estamos aquí para ayudarte</h1><p>Consulta nuestro horario y planifica tu visita.</p></div><div className="info-grid"><article className="info-card"><h2>Horario de tienda</h2><div className="info-row"><strong>Lunes a viernes</strong><span>09:00–14:00<br />16:30–20:00</span></div><div className="info-row"><strong>Sábado</strong><span>09:00–14:00</span></div><div className="info-row"><strong>Domingo y festivos</strong><span>Cerrado</span></div></article><article className="info-card"><h2>Ven a visitarnos</h2><p>Encuentra herramientas y materiales para tus proyectos en Puerto de Mazarrón.</p><Link className="button" href="/como-llegar">Cómo llegar</Link></article></div><p className="info-note">Proyecto académico: datos de tienda ficticios y compra simulada.</p></main>;
+}

@@ -1,0 +1,5 @@
+import Link from "next/link";
+
+export default function Page() {
+  return <main className="wrap info-page"><Link className="info-breadcrumb" href="/">← Volver a la tienda</Link><div className="info-hero"><p className="info-eyebrow">ClavaPalos · Puerto de Mazarrón</p><h1>Cookies y almacenamiento</h1><p>Cómo recuerda tu navegador los productos de tu cesta.</p></div><div className="info-grid"><article className="info-card"><h2>Carrito guardado</h2><p>Utilizamos el almacenamiento local del navegador para conservar los productos de la cesta entre visitas. Puedes eliminarlo desde la configuración de datos del sitio de tu navegador.</p></article><article className="info-card"><h2>Revisión de tecnologías</h2><p>Esta información corresponde al prototipo. Antes de publicar la tienda se revisarán las cookies y servicios que se usen y, cuando corresponda, se incorporará la gestión del consentimiento.</p></article></div><p className="info-note">Proyecto académico: datos de tienda ficticios y compra simulada.</p></main>;
+}

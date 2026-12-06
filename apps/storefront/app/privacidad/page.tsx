@@ -1,0 +1,5 @@
+import Link from "next/link";
+
+export default function Page() {
+  return <main className="wrap info-page"><Link className="info-breadcrumb" href="/">← Volver a la tienda</Link><div className="info-hero"><p className="info-eyebrow">ClavaPalos · Puerto de Mazarrón</p><h1>Tu privacidad</h1><p>Información sobre los datos utilizados en esta tienda.</p></div><div className="info-grid"><article className="info-card"><h2>Datos de la compra</h2><p>El formulario actual es una simulación. Sus datos permanecen en la página mientras está abierta y no se envían como un pedido. No introduzcas datos personales reales.</p></article><article className="info-card"><h2>Carrito y tus derechos</h2><p>El carrito se guarda en el almacenamiento local de tu navegador. Puedes borrarlo desde los ajustes del sitio.</p><p>Antes de tratar datos reales se completará la información sobre el responsable, finalidad, plazos y ejercicio de derechos.</p></article></div><p className="info-note">Proyecto académico: datos de tienda ficticios y compra simulada.</p></main>;
+}
